@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSmart AI | Health Insights</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🥗</div>
+                <h2>NutriSmart</h2>
+            </div>
+            <nav>
+                <div class="nav-item active">
+                    <span class="icon">📊</span> Dashboard
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <p>AI Status: <span class="status-online">Online</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="main-header">
+                <div class="greeting">
+                    <h1>Health Report Analyzer</h1>
+                    <p>Upload your report and let Gemini AI create your nutrition strategy.</p>
+                </div>
+            </header>
+
+            <div class="grid-container">
+                <!-- Upload Section -->
+                <section class="card upload-card">
+                    <h3>Upload Health Report</h3>
+                    <p class="card-subtitle">PDF, DOC, or TXT files supported</p>
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">📄</div>
+                        <p>Drag & drop or <span>browse</span></p>
+                        <input type="file" id="fileInput" hidden accept=".pdf,.doc,.docx,.txt">
+                    </div>
+                    <button class="primary-btn" id="analyzeBtn">Analyze with AI</button>
+                </section>
+
+                <!-- Status / Tips Section -->
+                <section class="card info-card">
+                    <h3>How it works</h3>
+                    <ul class="process-list">
+                        <li>
+                            <span class="step">1</span>
+                            <div>
+                                <strong>Extracting Data</strong>
+                                <p>We securely read your lab markers.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step">2</span>
+                            <div>
+                                <strong>AI Correlation</strong>
+                                <p>Gemini maps markers to nutritional needs.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step">3</span>
+                            <div>
+                                <strong>Personalized Plan</strong>
+                                <p>Get a meal plan tailored to your body.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Analysis Result Area (Hidden by default) -->
+            <section class="card result-card" id="resultCard" style="display: none;">
+                <div class="result-header">
+                    <h3>AI Health Insights</h3>
+                    <button class="icon-btn">📥 Download PDF</button>
+                </div>
+                <div class="result-content" id="analysisText">
+                    <!-- AI response will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="overlay" id="loadingOverlay" style="display: none;">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p>AI is analyzing your report...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
