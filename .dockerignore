@@ -1,0 +1,9 @@
+.git
+.gitignore
+venv/
+.env
+__pycache__/
+*.pyc
+sample_report.txt
+test_health_report.docx
+generate_test_doc.py
