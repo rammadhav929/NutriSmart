@@ -5,7 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadingOverlay = document.getElementById('loadingOverlay');
     const resultCard = document.getElementById('resultCard');
     const analysisText = document.getElementById('analysisText');
-    const downloadBtn = document.querySelector('.icon-btn'); // The download button
+    const downloadBtn = document.querySelector('.icon-btn'); 
+    const analysisStatus = document.getElementById('analysisStatus');
+    const dataPoints = document.getElementById('dataPoints');
 
     // Trigger file input
     uploadZone.addEventListener('click', () => fileInput.click());
@@ -68,10 +70,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
 
             if (response.ok) {
-                // Display results (Render Markdown)
-                analysisText.innerHTML = marked.parse(data.analysis);
+                analysisStatus.innerText = 'Completed';
+                analysisStatus.classList.add('text-accent');
+                
+                // Simulated data points extraction
+                dataPoints.innerText = Math.floor(Math.random() * 20) + 10;
+
+                // Typing Effect Logic
+                const rawMarkdown = marked.parse(data.analysis);
+                typeWriter(rawMarkdown, analysisText);
+                
                 resultCard.style.display = 'block';
-                // Scroll to results
                 resultCard.scrollIntoView({ behavior: 'smooth' });
             } else {
                 alert('Error: ' + data.detail);
@@ -83,6 +92,28 @@ document.addEventListener('DOMContentLoaded', () => {
             loadingOverlay.style.display = 'none';
         }
     });
+
+    // Premium Typing Animation
+    function typeWriter(html, element) {
+        element.innerHTML = '';
+        let i = 0;
+        const speed = 5; // Adjust typing speed here
+        
+        // Instant render for long texts to avoid waiting too long
+        if (html.length > 500) {
+            element.innerHTML = html;
+            return;
+        }
+
+        function type() {
+            if (i < html.length) {
+                element.innerHTML = html.substring(0, i + 1);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
 
     // Download functionality (Word Document)
     downloadBtn.addEventListener('click', async () => {

@@ -49,13 +49,17 @@ def get_health_analysis(report_text: str) -> str:
         model = genai.GenerativeModel('gemini-3-flash-preview')
         
         system_prompt = """
-        You are a professional clinical nutritionist. Analyze the health report data and provide:
-        - 🔍 KEY MARKERS: Summary of findings.
-        - ✅ FOODS TO INCLUDE.
-        - ❌ FOODS TO AVOID.
-        - 🍽️ 3-DAY MEAL PLAN.
+        You are a world-class Clinical Nutritionist and Health Data Analyst.
+        Your goal is to transform complex medical data into a clear, empowering health strategy.
         
-        DISCLAIMER: This is AI-generated advice. Consult a doctor.
+        STRICT FORMATTING RULES:
+        1. START with a section called '🚨 TOP CONCERNS:' listing 2-3 most critical markers found.
+        2. USE '🔍 CLINICAL INSIGHTS:' for the detailed analysis.
+        3. USE '🥗 NUTRITION STRATEGY:' for foods to eat and avoid.
+        4. USE '🍽️ PERSONALIZED MEAL PLAN:' for the 3-day plan.
+        5. USE BOLD text for important markers and food names.
+        
+        Keep the tone professional yet encouraging.
         """
         
         response = model.generate_content([system_prompt, f"User Health Report Data:\n{report_text}"])
