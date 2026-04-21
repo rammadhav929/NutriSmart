@@ -38,7 +38,13 @@
             <div class="grid-container">
                 <!-- Health Snapshot (New) -->
                 <section class="card stats-card">
-                    <h3>Health Snapshot</h3>
+                    <div class="stats-header">
+                        <h3>Health Snapshot</h3>
+                        <div class="score-badge" id="healthScore">--</div>
+                    </div>
+                    <div class="gauge-container">
+                        <div class="gauge-bar" id="gaugeBar"></div>
+                    </div>
                     <div class="stats-grid">
                         <div class="stat-item">
                             <span class="stat-label">Data Points</span>
@@ -48,6 +54,9 @@
                             <span class="stat-label">Analysis Status</span>
                             <span class="stat-value text-accent" id="analysisStatus">Ready</span>
                         </div>
+                    </div>
+                    <div class="flags-container" id="flagsContainer">
+                        <!-- Badges will be injected here -->
                     </div>
                 </section>
 

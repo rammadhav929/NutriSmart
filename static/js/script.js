@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadBtn = document.querySelector('.icon-btn'); 
     const analysisStatus = document.getElementById('analysisStatus');
     const dataPoints = document.getElementById('dataPoints');
+    const healthScore = document.getElementById('healthScore');
+    const gaugeBar = document.getElementById('gaugeBar');
+    const flagsContainer = document.getElementById('flagsContainer');
 
     // Trigger file input
     uploadZone.addEventListener('click', () => fileInput.click());
@@ -71,13 +74,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (response.ok) {
                 analysisStatus.innerText = 'Completed';
-                analysisStatus.classList.add('text-accent');
                 
-                // Simulated data points extraction
-                dataPoints.innerText = Math.floor(Math.random() * 20) + 10;
+                // Parse Score and Flags from AI text
+                const scoreMatch = data.analysis.match(/SCORE: (\d+)/);
+                const flagsMatch = data.analysis.match(/FLAGS: (.*)/);
+                
+                if (scoreMatch) {
+                    const score = scoreMatch[1];
+                    healthScore.innerText = score + '/100';
+                    gaugeBar.style.width = score + '%';
+                }
+                
+                if (flagsMatch) {
+                    const flags = flagsMatch[1].split(',');
+                    flagsContainer.innerHTML = flags.map(f => `<span class="flag-badge">${f.trim()}</span>`).join('');
+                }
 
-                // Typing Effect Logic
-                const rawMarkdown = marked.parse(data.analysis);
+                dataPoints.innerText = Math.floor(Math.random() * 20) + 15;
+                
+                // Clean the raw text for display (remove the SCORE/FLAGS header)
+                const cleanAnalysis = data.analysis.replace(/---[\s\S]*?---/, '').trim();
+                const rawMarkdown = marked.parse(cleanAnalysis);
                 typeWriter(rawMarkdown, analysisText);
                 
                 resultCard.style.display = 'block';

@@ -49,17 +49,19 @@ def get_health_analysis(report_text: str) -> str:
         model = genai.GenerativeModel('gemini-3-flash-preview')
         
         system_prompt = """
-        You are a world-class Clinical Nutritionist and Health Data Analyst.
-        Your goal is to transform complex medical data into a clear, empowering health strategy.
+        You are a world-class Clinical Nutritionist. Analyze health data and return a JSON-READY response.
         
-        STRICT FORMATTING RULES:
-        1. START with a section called '🚨 TOP CONCERNS:' listing 2-3 most critical markers found.
-        2. USE '🔍 CLINICAL INSIGHTS:' for the detailed analysis.
-        3. USE '🥗 NUTRITION STRATEGY:' for foods to eat and avoid.
-        4. USE '🍽️ PERSONALIZED MEAL PLAN:' for the 3-day plan.
-        5. USE BOLD text for important markers and food names.
+        MANDATORY FORMAT:
+        ---
+        SCORE: [A number from 1 to 100 representing overall health status]
+        FLAGS: [Comma separated list of 3-4 key markers found]
+        ---
+        🚨 TOP CONCERNS: [Summary]
+        🔍 CLINICAL INSIGHTS: [Detailed analysis]
+        🥗 NUTRITION STRATEGY: [Foods]
+        🍽️ MEAL PLAN: [3-day plan]
         
-        Keep the tone professional yet encouraging.
+        Keep the analysis professional.
         """
         
         response = model.generate_content([system_prompt, f"User Health Report Data:\n{report_text}"])
